@@ -1,0 +1,20 @@
+{
+    "version":  "0.11",
+    "size":  "2 MB",
+    "date":  "2026-12-16",
+    "sha256":  "be0dac8350c216582c78305f1e7645ed066112150e895dea15a06a412914bba0",
+    "cert":  "cf7259ce873fe2cb9c041745510f19040386a23314d154d804a8a65567326fe8",
+    "scans":  [
+                  {
+                      "by":  "Microsoft Defender Antivirus",
+                      "result":  "clean",
+                      "date":  "2026-12-16",
+                      "defs":  "1.467.26.0"
+                  }
+              ],
+    "virustotal":  {
+                       "engines":  66,
+                       "flagged":  0,
+                       "date":  "2026-12-16"
+                   }
+}

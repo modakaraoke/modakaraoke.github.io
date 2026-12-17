@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#070b1a">
 <link rel="icon" href="img/logo.png">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 <script>try { document.documentElement.lang = new URLSearchParams(location.search).get('lang') || localStorage.getItem('mk_lang') || 'en'; } catch (e) {}</script>
 </head>
 <body>
@@ -215,6 +215,12 @@
   <div class="dl">
     <div class="kicker"><span class="en">Family &amp; friends only</span><span class="es">Solo para familia y amigos</span></div>
     <h2><span class="en">Download for Android</span><span class="es">Descargar para Android</span></h2>
+    <div class="noios">
+      <p class="nt"><svg class="i"><use href="#i-no"/></svg><span class="en">This app is not for iPhone or iPad (iOS).</span><span class="es">Esta app no es para iPhone ni iPad (iOS).</span></p>
+      <p class="en">iPhone and iPad don't need it: at the party, scan the code on the TV to add songs.</p>
+      <p class="es">El iPhone y el iPad no la necesitan: en la fiesta, escaneen el código de la tele para agregar canciones.</p>
+    </div>
+    <a class="btn primary dlguide" href="how-to.html#install"><span class="en">Which devices it works on &amp; how to install it</span><span class="es">En qué dispositivos funciona y cómo instalarla</span> →</a>
     <p style="color:var(--dim);margin:0"><span class="en">Type the Family/Friends Code you were given.</span><span class="es">Escriba el código de familia/amigos que le dieron.</span></p>
     <form class="codebox" id="codeform" autocomplete="off">
       <input id="code" type="text" placeholder="Family/Friends Code" data-ph-es="Código de familia/amigos" autocapitalize="off" spellcheck="false">
@@ -225,8 +231,15 @@
       <a class="btn gold" id="dlbtn" href="#"><span class="icn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v11.5M7 10.5l5 5 5-5M4.5 20.5h15"/></svg></span> <span class="en">Download Moda Karaoke</span><span class="es">Descargar Moda Karaoke</span></a>
       <div class="ver" id="ver"></div>
     </div>
-    <p class="en" style="color:var(--dim);margin-top:22px;font-size:15px">Works on Fire TV (standard models with Fire OS), Google TV / Android TV, and Android phones and tablets. Not yet on the <b>Fire TV Stick 4K Select</b> or other Fire TVs with Vega OS.<br>iPhone and iPad: no app needed, just scan the code on the TV. <a href="how-to.html#install">Install instructions →</a> · <a href="#safe">Is it safe? →</a></p>
-    <p class="es" style="color:var(--dim);margin-top:22px;font-size:15px">Funciona en Fire TV (modelos estándar con Fire OS), Google TV / Android TV y teléfonos y tabletas Android. Todavía no en el <b>Fire TV Stick 4K Select</b> ni otros Fire TV con Vega OS.<br>iPhone y iPad: no necesitan app, solo escaneen el código de la tele. <a href="how-to.html#install">Cómo instalarla →</a> · <a href="#safe">¿Es segura? →</a></p>
+    <div class="dlvt" id="dlvt" hidden>
+      <svg class="i"><use href="#i-shield"/></svg>
+      <span class="en"><b>Virus check:</b> <b class="good"><span id="dlvt-f-en">0</span> of <span id="dlvt-n-en">66</span></b> antivirus programs found a problem.</span>
+      <span class="es"><b>Revisión de virus:</b> <b class="good"><span id="dlvt-f-es">0</span> de <span id="dlvt-n-es">66</span></b> antivirus encontraron un problema.</span>
+      <a id="dlvt-link" href="#" target="_blank" rel="noopener"><span class="en">See the report</span><span class="es">Ver el reporte</span> ↗</a>
+      <a href="#safe"><span class="en">More about safety</span><span class="es">Más sobre seguridad</span> →</a>
+    </div>
+    <p class="en" style="color:var(--dim);margin-top:18px;font-size:15px">Works on standard Fire TV models (Fire OS), Google TV / Android TV, and Android phones and tablets. Not yet on the <b>Fire TV Stick 4K Select</b> or other Fire TVs with Vega OS.</p>
+    <p class="es" style="color:var(--dim);margin-top:18px;font-size:15px">Funciona en los modelos estándar de Fire TV (Fire OS), Google TV / Android TV y teléfonos y tabletas Android. Todavía no en el <b>Fire TV Stick 4K Select</b> ni otros Fire TV con Vega OS.</p>
   </div>
 </div></section>
 
@@ -287,6 +300,8 @@ const saved = localStorage.getItem('mk_family_code'); if (saved) unlock(saved, t
     if (v.virustotal) {
       $('vt').hidden = false; $('localscan').hidden = true;
       $('vt-link').href = 'https://www.virustotal.com/gui/file/' + v.sha256;
+      $('dlvt').hidden = false; $('dlvt-link').href = $('vt-link').href;
+      ['en','es'].forEach(l => { $('dlvt-f-' + l).textContent = v.virustotal.flagged || 0; if (v.virustotal.engines) $('dlvt-n-' + l).textContent = v.virustotal.engines; });
       if (v.virustotal.engines) { $('vt-n-en').textContent = v.virustotal.engines; $('vt-n-es').textContent = v.virustotal.engines; }
       if (v.virustotal.flagged) { $('vt-res-en').textContent = v.virustotal.flagged + ' of ' + v.virustotal.engines + ' flagged it'; $('vt-res-es').textContent = v.virustotal.flagged + ' de ' + v.virustotal.engines + ' la marcaron'; }
     }

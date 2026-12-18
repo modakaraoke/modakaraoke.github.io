@@ -14,7 +14,7 @@ img { max-width: 100%; display: block; }
 .top { position: sticky; top: 0; z-index: 10; backdrop-filter: blur(12px); background: rgba(7,11,26,.72); border-bottom: 1px solid rgba(90,180,255,.15); }
 .top .wrap { display: flex; align-items: center; gap: 14px; height: 64px; }
 .top .brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 700; letter-spacing: .12em; font-size: 15px; }
-.top .brand img { width: 40px; height: 40px; border-radius: 50%; box-shadow: 0 0 14px -2px var(--glow); }
+.top .brand img { width: 40px; height: 40px; border-radius: 22%; }
 .top nav { margin-left: auto; display: flex; gap: 6px; flex-wrap: wrap; }
 .top nav a { color: var(--dim); text-decoration: none; padding: 7px 14px; border-radius: 99px; font-size: 15px; }
 .top nav a:hover, .top nav a.on { color: var(--text); background: rgba(90,180,255,.12); }
@@ -22,7 +22,7 @@ img { max-width: 100%; display: block; }
 
 /* hero */
 .hero { text-align: center; padding: 70px 0 40px; }
-.hero .logo { width: 170px; height: 170px; margin: 0 auto 18px; border-radius: 50%; box-shadow: 0 0 60px -6px rgba(90,180,255,.8); animation: float 5s ease-in-out infinite; }
+.hero .logo { width: 170px; height: 170px; margin: 0 auto 18px; border-radius: 22%; box-shadow: 0 10px 30px -8px rgba(0,0,0,.6); animation: float 5s ease-in-out infinite; }
 @keyframes float { 50% { transform: translateY(-8px); } }
 .hero h1 { font-size: clamp(36px, 6vw, 62px); line-height: 1.08; margin: 0 0 14px; letter-spacing: .01em;
   background: linear-gradient(90deg, var(--glow2), var(--gold), var(--glow2)); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shine 6s linear infinite; }

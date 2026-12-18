@@ -1,20 +1,15 @@
 {
-    "version":  "0.11",
+    "version":  "1.0.9",
     "size":  "2 MB",
-    "date":  "2026-12-16",
-    "sha256":  "be0dac8350c216582c78305f1e7645ed066112150e895dea15a06a412914bba0",
-    "cert":  "cf7259ce873fe2cb9c041745510f19040386a23314d154d804a8a65567326fe8",
+    "date":  "2026-12-18",
+    "sha256":  "eeba441109d70de60a9a643712712a39924bc9b423a1cd977acc8758176a0027",
+    "cert":  "cd693b7028fa617270d4a22b7fffa2bbfd9d38c74a69e01cbc5e6a37b31956da",
     "scans":  [
                   {
                       "by":  "Microsoft Defender Antivirus",
                       "result":  "clean",
-                      "date":  "2026-12-16",
-                      "defs":  "1.467.26.0"
+                      "date":  "2026-12-18",
+                      "defs":  "1.467.57.0"
                   }
-              ],
-    "virustotal":  {
-                       "engines":  66,
-                       "flagged":  0,
-                       "date":  "2026-12-16"
-                   }
+              ]
 }
